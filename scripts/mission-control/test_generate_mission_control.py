@@ -17,6 +17,7 @@ or directly:
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 import unittest
@@ -764,6 +765,179 @@ class TestHeatAndFormats(unittest.TestCase):
     def test_out_dir_defaults_relative_to_repo_root(self):
         self.assertEqual(gmc.REPO_ROOT, Path(__file__).resolve().parent.parent.parent)
         self.assertEqual(gmc.OUT_DIR, gmc.REPO_ROOT / "assets" / "mission-control")
+
+
+def _lin(channel: int) -> float:
+    c = channel / 255
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def contrast_ratio(fg: str, bg: str) -> float:
+    def luminance(hex_color: str) -> float:
+        r = int(hex_color[1:3], 16)
+        g = int(hex_color[3:5], 16)
+        b = int(hex_color[5:7], 16)
+        return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)
+
+    lighter, darker = sorted((luminance(fg), luminance(bg)), reverse=True)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def sample_panel_data() -> dict:
+    now = datetime(2026, 12, 27, 12, 0, tzinfo=timezone.utc)
+    window = gmc.window_dates(now)
+    days365 = []
+    for date in window:
+        day = datetime.strptime(date, "%Y-%m-%d").date()
+        count = 2 if date >= "2026-12-23" else 0
+        days365.append(mkday(date, count, day.isoweekday() % 7))
+    notes = gmc.visibility_notes(True, 12)
+    nodes = [
+        {"name": "useroute", "pushedAt": "2026-12-22T00:00:00Z",
+         "languages": {"edges": [{"size": 100, "node": {"name": "TypeScript"}}]}},
+        {"name": "mirador-civico-cba", "pushedAt": "2026-12-24T20:44:57Z",
+         "languages": {"edges": [{"size": 50, "node": {"name": "Python"}}]}},
+        {"name": "cstack", "pushedAt": "2026-12-19T00:00:00Z",
+         "languages": {"edges": [{"size": 30, "node": {"name": "Python"}}]}},
+        {"name": "hookroute", "pushedAt": "2026-12-27T14:22:14Z",
+         "languages": {"edges": [{"size": 20, "node": {"name": "Python"}}]}},
+        {"name": "starship-flight-15-sim", "pushedAt": "2026-12-10T00:00:00Z",
+         "languages": {"edges": []}},
+        {"name": "opencode-context-usage", "pushedAt": "2026-11-01T00:00:00Z",
+         "languages": {"edges": []}},
+        {"name": "invoice-scope", "pushedAt": "2026-03-17T00:00:00Z",
+         "languages": {"edges": []}},
+        {"name": "testsense", "pushedAt": "2026-04-01T00:00:00Z",
+         "languages": {"edges": []}},
+    ]
+    return {
+        "generated_at": now,
+        "user": {
+            "thisYear": {
+                "contributionCalendar": {"totalContributions": 100},
+                "totalCommitContributions": 40,
+                "totalPullRequestContributions": 20,
+                "totalIssueContributions": 10,
+            },
+            "last365": {"contributionCalendar": {"totalContributions": 200}},
+            "repositories": {"totalCount": len(nodes), "nodes": nodes},
+        },
+        "years": [
+            {"year": 2025, "total": 80, "private": 20, "public": 60, "ytd": False},
+            {"year": 2026, "total": 100, "private": 12, "public": 88, "ytd": True},
+        ],
+        "days365": days365,
+        "june_quiet": {"quiet": False},
+        "events": [push("2026-12-27T10:00:00Z", "crisesarmiento/hookroute")],
+        "sees_private": True,
+        "notes": notes,
+    }
+
+
+class TestMiradorRepoReference(unittest.TestCase):
+    def test_display_name_uses_renamed_repo(self):
+        self.assertEqual(
+            gmc.display_repo("crisesarmiento/mirador-civico-cba"),
+            "Mirador Cívico Córdoba",
+        )
+        self.assertNotIn("crisesarmiento/gastos-abiertos-cba", gmc.DISPLAY_NAME)
+        self.assertEqual(gmc.display_repo("crisesarmiento/cstack"), "cstack")
+        self.assertEqual(gmc.display_repo("crisesarmiento/hookroute"), "hookroute")
+
+    def test_mission_board_resolves_mirador_last_signal(self):
+        svg = gmc.render_mission_board(sample_panel_data(), "light")
+        self.assertIn("Mirador Cívico Córdoba", svg)
+        self.assertIn("24 DEC 2026", svg)
+        self.assertNotIn("gastos-abiertos-cba", svg)
+        self.assertNotIn("Gastos Abiertos Córdoba", svg)
+        self.assertIn("cstack", svg)
+        self.assertIn("hookroute", svg)
+        self.assertIn("27 DEC 2026", svg)
+        # The renamed repo must resolve; a missing lookup would print an em dash.
+        self.assertNotRegex(svg, r"Mirador Cívico Córdoba</text>\n<text[^>]*>—")
+
+
+class TestAccentAndPrivateContrast(unittest.TestCase):
+    def test_light_accent_text_meets_aa_on_white(self):
+        light = gmc.THEMES["light"]
+        self.assertEqual(light["accent_text"], "#0E7490")
+        self.assertGreaterEqual(contrast_ratio(light["accent_text"], "#FFFFFF"), 4.5)
+        self.assertGreaterEqual(contrast_ratio(light["accent_text"], light["bg"]), 4.5)
+        # Chart/stroke accent may stay the brighter cyan.
+        self.assertEqual(light["accent"], "#0891B2")
+
+    def test_dark_accent_text_stays_bright_cyan(self):
+        dark = gmc.THEMES["dark"]
+        self.assertEqual(dark["accent_text"], "#22D3EE")
+        self.assertGreaterEqual(contrast_ratio(dark["accent_text"], dark["bg"]), 4.5)
+
+    def test_private_bars_meet_graphic_contrast(self):
+        for name, theme in gmc.THEMES.items():
+            ratio = contrast_ratio(theme["private"], theme["bg"])
+            self.assertGreaterEqual(ratio, 3.0, f"{name} private bar {theme['private']} is {ratio:.2f}:1")
+
+    def test_light_panel_uses_accent_text_for_kickers_and_status(self):
+        data = sample_panel_data()
+        telemetry = gmc.render_telemetry(data, "light")
+        board = gmc.render_mission_board(data, "light")
+        log = gmc.render_flight_log(data, "light")
+        self.assertIn('fill="#0E7490">TELEMETRY', telemetry)
+        self.assertIn('fill="#0E7490">2026 YTD', telemetry)
+        self.assertNotIn('fill="#0891B2">TELEMETRY', telemetry)
+        self.assertIn('fill="#0E7490">LIVE', board)
+        self.assertIn('fill="#0E7490">BUILDING', board)
+        self.assertIn('fill="#0E7490">PUSH', log)
+
+
+class TestStreakMonthCasing(unittest.TestCase):
+    def test_sentence_case_keeps_month_abbreviations(self):
+        phrase = gmc.streak_phrase(5, "2026-12-23", "2026-12-27")
+        self.assertIn("23 DEC 2026", phrase)
+        self.assertIn("27 DEC 2026", phrase)
+        caption = gmc.sentence_case(phrase)
+        self.assertTrue(caption.startswith("Streak"))
+        self.assertIn("23 DEC 2026", caption)
+        self.assertIn("27 DEC 2026", caption)
+        self.assertNotIn("dec", caption)
+        # The old .capitalize() path lowercased the month abbreviations.
+        self.assertIn("dec", phrase.capitalize())
+
+    def test_telemetry_caption_keeps_december_casing(self):
+        svg = gmc.render_telemetry(sample_panel_data(), "dark")
+        self.assertIn("Streak 5 days (23 DEC 2026 – 27 DEC 2026)", svg)
+        self.assertNotIn("23 dec 2026", svg)
+        self.assertNotIn("27 dec 2026", svg)
+
+
+class TestMinimumFontSizes(unittest.TestCase):
+    def test_rendered_panels_keep_text_at_least_9px(self):
+        data = sample_panel_data()
+        sizes = []
+        for name, renderer in gmc.RENDERERS.items():
+            for theme in ("dark", "light"):
+                svg = renderer(data, theme)
+                found = [float(n) for n in re.findall(r'font-size="([0-9.]+)"', svg)]
+                self.assertTrue(found, f"{name}-{theme} had no text")
+                sizes.extend(found)
+                self.assertGreaterEqual(
+                    min(found),
+                    gmc.MIN_FONT,
+                    f"{name}-{theme} min font {min(found)}",
+                )
+        self.assertGreaterEqual(min(sizes), 9)
+        self.assertGreaterEqual(gmc.CAPTION_FONT, 10)
+        self.assertGreaterEqual(gmc.LABEL_FONT, 10)
+
+    def test_ground_track_month_labels_do_not_overlap(self):
+        svg = gmc.render_ground_track(sample_panel_data(), "light")
+        labels = re.findall(
+            r'<text x="([0-9.]+)" y="210"[^>]*>([A-Z]{3})</text>',
+            svg,
+        )
+        self.assertGreaterEqual(len(labels), 10)
+        xs = [float(x) for x, _ in labels]
+        for a, b in zip(xs, xs[1:]):
+            self.assertGreaterEqual(b - a, 28, f"month labels too close: {a} then {b}")
 
 
 if __name__ == "__main__":
