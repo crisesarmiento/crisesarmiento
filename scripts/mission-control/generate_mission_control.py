@@ -70,8 +70,9 @@ DISPLAY_NAME = {
     "crisesarmiento/useroute": "Route",
     "crisesarmiento/crisesarmiento": "profile",
     "crisesarmiento/starship-flight-15-sim": "starship-flight-15-sim",
-    "crisesarmiento/gastos-abiertos-cba": "gastos-abiertos-cba",
+    "crisesarmiento/mirador-civico-cba": "Mirador Cívico Córdoba",
     "crisesarmiento/cstack": "cstack",
+    "crisesarmiento/hookroute": "hookroute",
     "crisesarmiento/opencode-context-usage": "opencode-context-usage",
     "crisesarmiento/invoice-scope": "invoice-scope",
     "crisesarmiento/testsense": "testsense",
@@ -96,6 +97,7 @@ THEMES = {
         "bg": "#0B0F14",
         "text": "#E6EDF3",
         "accent": "#22D3EE",
+        "accent_text": "#22D3EE",
         "border": "#2A3644",
         "muted": "#8B9AAB",
         "panel": "#11171E",
@@ -105,13 +107,14 @@ THEMES = {
         "heat2": "#0E7490",
         "heat3": "#22D3EE",
         "heat4": "#A5F3FC",
-        "private": "#4B5A6A",
+        "private": "#64748B",
         "track_faint": "#2A3644",
     },
     "light": {
         "bg": "#FFFFFF",
         "text": "#0B0F14",
         "accent": "#0891B2",
+        "accent_text": "#0E7490",
         "border": "#CBD5E1",
         "muted": "#64748B",
         "panel": "#F8FAFC",
@@ -121,7 +124,7 @@ THEMES = {
         "heat2": "#22D3EE",
         "heat3": "#0891B2",
         "heat4": "#0E7490",
-        "private": "#94A3B8",
+        "private": "#64748B",
         "track_faint": "#CBD5E1",
     },
 }
@@ -594,6 +597,13 @@ def streak_phrase(length: int, start: str, end: str) -> str:
     return f"streak {length} days ({fmt_day(start)} – {fmt_day(end)})"
 
 
+def sentence_case(s: str) -> str:
+    """Capitalize only the first character so month abbreviations keep their casing."""
+    if not s:
+        return s
+    return s[0].upper() + s[1:]
+
+
 def heat_color(count: int, max_count: int, theme: dict) -> str:
     if count <= 0 or max_count <= 0:
         return theme["heat0"]
@@ -754,7 +764,10 @@ def text(x, y, content, fill, size, weight="400", family="sans", anchor="start",
 
 
 CAPTION_MAX_W = 804  # 860 - 2 * 28 padding
-CAPTION_PITCH = 13
+CAPTION_PITCH = 15
+CAPTION_FONT = 10
+LABEL_FONT = 10
+MIN_FONT = 9
 
 
 def est_width(s: str, size: float, family: str = "sans") -> float:
@@ -762,7 +775,7 @@ def est_width(s: str, size: float, family: str = "sans") -> float:
     return len(s) * size * (0.6 if family == "mono" else 0.47)
 
 
-def wrap_text(s: str, size: float = 9, max_w: float = CAPTION_MAX_W) -> list[str]:
+def wrap_text(s: str, size: float = CAPTION_FONT, max_w: float = CAPTION_MAX_W) -> list[str]:
     """Greedy word wrap. Never drops words."""
     lines: list[str] = []
     cur = ""
@@ -790,7 +803,7 @@ def clip(s: str, max_w: float, size: float, family: str = "sans") -> str:
 def caption_lines(paragraphs: list[str]) -> list[str]:
     lines: list[str] = []
     for p in paragraphs:
-        lines.extend(wrap_text(p))
+        lines.extend(wrap_text(p, size=CAPTION_FONT))
     return lines
 
 
@@ -798,14 +811,14 @@ def caption_block(lines: list[str], theme: dict, h: int) -> str:
     """Bottom-anchored caption: last line stays at h - 12 (reference layout)."""
     n = len(lines)
     return "".join(
-        text(28, h - 12 - (n - 1 - i) * CAPTION_PITCH, line, theme["muted"], 9, "400", "sans")
+        text(28, h - 12 - (n - 1 - i) * CAPTION_PITCH, line, theme["muted"], CAPTION_FONT, "400", "sans")
         for i, line in enumerate(lines)
     )
 
 
 def header_bar(theme: dict, kicker: str, right: str, y_tick=18, y_text=42) -> str:
     parts = tick(28, y_tick, theme["accent"])
-    parts += text(28, y_text, kicker, theme["accent"], 12, "600", "mono", ls="1.8")
+    parts += text(28, y_text, kicker, theme["accent_text"], 12, "600", "mono", ls="1.8")
     # LIVE pip
     parts += f'<circle class="pulse" cx="818" cy="{y_text - 4}" r="3.5" fill="{theme["accent"]}"/>\n'
     parts += text(808, y_text, right, theme["muted"], 11, "400", "mono", anchor="end", ls="0.4")
@@ -840,10 +853,10 @@ def render_telemetry(data: dict, theme_name: str) -> str:
 
     cap1 = (
         f"{year} YTD {notes['year']}. "
-        f"{streak_phrase(streak_len, streak_start, streak_end).capitalize()}, {notes['streak']}."
+        f"{sentence_case(streak_phrase(streak_len, streak_start, streak_end))}, {notes['streak']}."
     )
     cap_lines = caption_lines([cap1, notes["history"]])
-    h = 278 + 14 * max(len(cap_lines) - 2, 0)
+    h = 286 + CAPTION_PITCH * max(len(cap_lines) - 2, 0)
     out = [svg_open(860, h, t, "Mission Control telemetry",
                     f"GitHub telemetry for {USER} in {year}: {total} contributions, "
                     f"{streak_len}-day streak.", f"tel-{theme_name}")]
@@ -860,12 +873,12 @@ def render_telemetry(data: dict, theme_name: str) -> str:
         )
         out.append(text(x + cell_w / 2, top + 42, value, t["text"], 26, "600", "sans", "middle", "-0.5"))
         out.append(text(x + cell_w / 2, top + 66, label, t["muted"], 10, "600", "mono", "middle", "1.2"))
-        out.append(text(x + cell_w / 2, top + 80, sub, t["accent"], 8, "600", "mono", "middle", "1"))
+        out.append(text(x + cell_w / 2, top + 82, sub, t["accent_text"], LABEL_FONT, "600", "mono", "middle", "1"))
 
     # Year history: public vs private
     years = data["years"]
     y0, bar_h, base_x = 176, 28, 28
-    out.append(text(28, y0, "HISTORY", t["muted"], 9, "600", "mono", ls="1.4"))
+    out.append(text(28, y0, "HISTORY", t["muted"], LABEL_FONT, "600", "mono", ls="1.4"))
     max_total = max((y["total"] for y in years), default=0) or 1
     track_x = 100
     track_w = 732
@@ -893,10 +906,9 @@ def render_telemetry(data: dict, theme_name: str) -> str:
                 f'height="{max(pub_h, 0):.1f}" rx="2" fill="{t["accent"]}"/>\n'
             )
         label = f"{y['year']}" + (" YTD" if y["ytd"] else "")
-        out.append(text(bx + bw / 2, y0 + 8 + bar_h + 16, label, t["muted"], 9, "400", "mono", "middle"))
+        out.append(text(bx + bw / 2, y0 + 8 + bar_h + 16, label, t["muted"], LABEL_FONT, "400", "mono", "middle"))
 
-    for i, line in enumerate(cap_lines):
-        out.append(text(28, h - 14 - (len(cap_lines) - 1 - i) * 14, line, t["muted"], 9, "400", "sans"))
+    out.append(caption_block(cap_lines, t, h))
     out.append(svg_close())
     return "".join(out)
 
@@ -974,7 +986,7 @@ def render_ground_track(data: dict, theme_name: str) -> str:
 
     # Weekly bars
     bar_top, bar_h = 140, 56
-    out.append(text(28, bar_top - 8, "WEEKLY SIGNAL", t["muted"], 9, "600", "mono", ls="1.4"))
+    out.append(text(28, bar_top - 8, "WEEKLY SIGNAL", t["muted"], LABEL_FONT, "600", "mono", ls="1.4"))
     bw = (x1 - x0) / n
     for i, (wdate, wtotal) in enumerate(weeks):
         x = x0 + i * bw
@@ -986,15 +998,20 @@ def render_ground_track(data: dict, theme_name: str) -> str:
             f'<rect x="{x:.1f}" y="{y:.1f}" width="{max(bw - 1.2, 1):.1f}" height="{bh:.1f}" '
             f'rx="1" fill="{color}" opacity="{opacity:.2f}"/>\n'
         )
-    # month ticks
+    # month ticks; skip a label when the partial first/last week would collide
     last_month = ""
+    last_label_x = None
+    min_month_gap = 28
     for i, (wdate, _) in enumerate(weeks):
         month = wdate[:7]
         if month != last_month:
             last_month = month
             x = x0 + i * bw
+            if last_label_x is not None and (x - last_label_x) < min_month_gap:
+                continue
+            last_label_x = x
             label = datetime.strptime(wdate, "%Y-%m-%d").strftime("%b").upper()
-            out.append(text(x, bar_top + bar_h + 14, label, t["muted"], 9, "400", "mono"))
+            out.append(text(x, bar_top + bar_h + 14, label, t["muted"], LABEL_FONT, "400", "mono"))
 
     # Daily heatmap (7 rows, Sun–Sat; GraphQL weekday 0 = Sunday)
     heat_top = 228
@@ -1006,7 +1023,7 @@ def render_ground_track(data: dict, theme_name: str) -> str:
     dow = ["S", "M", "T", "W", "T", "F", "S"]
     for r, lab in enumerate(dow):
         if r % 2 == 0:
-            out.append(text(hx - 10, heat_top + r * step + 8, lab, t["muted"], 7, "400", "mono", "end"))
+            out.append(text(hx - 10, heat_top + r * step + 9, lab, t["muted"], MIN_FONT, "400", "mono", "end"))
     for c, col in enumerate(columns):
         for day in col:
             r = day["weekday"]
@@ -1040,10 +1057,10 @@ def render_flight_log(data: dict, theme_name: str) -> str:
     out.append(header_bar(t, "FLIGHT LOG  //  PUBLIC EVENTS", "NEWEST FIRST"))
     # column headers
     y = 64
-    out.append(text(28, y, "TIME (UTC)", t["muted"], 9, "600", "mono", ls="1.2"))
-    out.append(text(200, y, "EVENT", t["muted"], 9, "600", "mono", ls="1.2"))
-    out.append(text(360, y, "VEHICLE", t["muted"], 9, "600", "mono", ls="1.2"))
-    out.append(text(560, y, "NOTE", t["muted"], 9, "600", "mono", ls="1.2"))
+    out.append(text(28, y, "TIME (UTC)", t["muted"], LABEL_FONT, "600", "mono", ls="1.2"))
+    out.append(text(200, y, "EVENT", t["muted"], LABEL_FONT, "600", "mono", ls="1.2"))
+    out.append(text(360, y, "VEHICLE", t["muted"], LABEL_FONT, "600", "mono", ls="1.2"))
+    out.append(text(560, y, "NOTE", t["muted"], LABEL_FONT, "600", "mono", ls="1.2"))
     out.append(f'<line x1="28" y1="{y + 8}" x2="832" y2="{y + 8}" stroke="{t["border"]}" stroke-width="1"/>\n')
 
     for i, r in enumerate(rows):
@@ -1058,7 +1075,7 @@ def render_flight_log(data: dict, theme_name: str) -> str:
         note = clip(note, 272, 11)
         fill = t["text"]
         out.append(text(28, yy, ts, t["muted"], 11, "400", "mono"))
-        out.append(text(200, yy, clip(verb, 150, 11, "mono"), t["accent"], 11, "600", "mono"))
+        out.append(text(200, yy, clip(verb, 150, 11, "mono"), t["accent_text"], 11, "600", "mono"))
         out.append(text(360, yy, clip(r["label"], 190, 11, "mono"), fill, 11, "400", "mono"))
         out.append(text(560, yy, note, t["muted"], 11, "400", "sans"))
 
@@ -1082,8 +1099,9 @@ def render_mission_board(data: dict, theme_name: str) -> str:
     missions = [
         ("BUILDING", "Route", last_signal("useroute"), "Honest model routing observability"),
         ("LIVE", "Starship Flight 15 sim", last_signal("starship-flight-15-sim"), "Live demo on GitHub Pages"),
-        ("LIVE", "Gastos Abiertos Córdoba", last_signal("gastos-abiertos-cba"), "Civic budget explorer"),
+        ("LIVE", "Mirador Cívico Córdoba", last_signal("mirador-civico-cba"), "Civic budget explorer"),
         ("BUILDING", "cstack", last_signal("cstack"), "Versioned AI coding stack"),
+        ("BUILDING", "hookroute", last_signal("hookroute"), "Local webhook router for coding agents"),
         ("AVAILABLE", "opencode-context-usage", last_signal("opencode-context-usage"), "OpenCode /context command"),
         ("AVAILABLE", "invoice-scope", last_signal("invoice-scope"), "Invoice generator for contractors"),
         ("PAUSED", "TestSense", last_signal("testsense"), "Early 2023 experiment, now paused"),
@@ -1101,16 +1119,16 @@ def render_mission_board(data: dict, theme_name: str) -> str:
                     f"mb-{theme_name}")]
     out.append(header_bar(t, "MISSION BOARD", "STATUS FROM PUBLIC SIGNALS"))
     y = 64
-    out.append(text(28, y, "STATUS", t["muted"], 9, "600", "mono", ls="1.2"))
-    out.append(text(160, y, "MISSION", t["muted"], 9, "600", "mono", ls="1.2"))
-    out.append(text(430, y, "LAST SIGNAL", t["muted"], 9, "600", "mono", ls="1.2"))
-    out.append(text(580, y, "NOTE", t["muted"], 9, "600", "mono", ls="1.2"))
+    out.append(text(28, y, "STATUS", t["muted"], LABEL_FONT, "600", "mono", ls="1.2"))
+    out.append(text(160, y, "MISSION", t["muted"], LABEL_FONT, "600", "mono", ls="1.2"))
+    out.append(text(430, y, "LAST SIGNAL", t["muted"], LABEL_FONT, "600", "mono", ls="1.2"))
+    out.append(text(580, y, "NOTE", t["muted"], LABEL_FONT, "600", "mono", ls="1.2"))
     out.append(f'<line x1="28" y1="{y + 8}" x2="832" y2="{y + 8}" stroke="{t["border"]}" stroke-width="1"/>\n')
 
     for i, (status, name, signal, note) in enumerate(missions):
         yy = y + 30 + i * row_h
         live = status in {"LIVE", "BUILDING"}
-        fill = t["accent"] if live else t["muted"]
+        fill = t["accent_text"] if live else t["muted"]
         # LIVE = filled pip, BUILDING = hollow pip, others = dim filled
         cx, cy = 36, yy - 4
         if status == "BUILDING":
