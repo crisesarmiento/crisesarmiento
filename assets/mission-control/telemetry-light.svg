@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 286" width="860" height="286" role="img" aria-labelledby="tel-light-t tel-light-d">
 <title id="tel-light-t">Mission Control telemetry</title>
-<desc id="tel-light-d">GitHub telemetry for crisesarmiento in 2026: 2097 contributions, 7-day streak.</desc>
+<desc id="tel-light-d">GitHub telemetry for crisesarmiento in 2026: 2108 contributions, 8-day streak.</desc>
 <style>
 .pulse{animation:pulse 2.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -10,27 +10,27 @@
 <rect x="28" y="18" width="28" height="3" rx="1.5" fill="#0891B2"/>
 <text x="28" y="42" text-anchor="start" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="600" letter-spacing="1.8" fill="#0E7490">TELEMETRY  //  CRISESARMIENTO</text>
 <circle class="pulse" cx="818" cy="38" r="3.5" fill="#0891B2"/>
-<text x="808" y="42" text-anchor="end" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="400" letter-spacing="0.4" fill="#64748B">29 DEC 2026  ·  15:12 UTC</text>
+<text x="808" y="42" text-anchor="end" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="400" letter-spacing="0.4" fill="#64748B">30 DEC 2026  ·  14:30 UTC</text>
 <rect x="28.0" y="62" width="125.7" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-<text x="90.83333333333334" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">2,097</text>
+<text x="90.83333333333334" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">2,108</text>
 <text x="90.83333333333334" y="128" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#64748B">2026 CONTRIB.</text>
 <text x="90.83333333333334" y="144" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#0E7490">2026 YTD</text>
 <rect x="163.7" y="62" width="125.7" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-<text x="226.50000000000003" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">879</text>
+<text x="226.50000000000003" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">880</text>
 <text x="226.50000000000003" y="128" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#64748B">COMMITS</text>
 <text x="226.50000000000003" y="144" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#0E7490">2026 YTD</text>
 <rect x="299.3" y="62" width="125.7" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-<text x="362.1666666666667" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">585</text>
+<text x="362.1666666666667" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">586</text>
 <text x="362.1666666666667" y="128" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#64748B">PULL REQUESTS</text>
 <text x="362.1666666666667" y="144" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#0E7490">2026 YTD</text>
 <rect x="435.0" y="62" width="125.7" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-<text x="497.83333333333337" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">420</text>
+<text x="497.83333333333337" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">424</text>
 <text x="497.83333333333337" y="128" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#64748B">ISSUES</text>
 <text x="497.83333333333337" y="144" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#0E7490">2026 YTD</text>
 <rect x="570.7" y="62" width="125.7" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
-<text x="633.5000000000001" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">7 DAYS</text>
+<text x="633.5000000000001" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">8 DAYS</text>
 <text x="633.5000000000001" y="128" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#64748B">CURRENT STREAK</text>
-<text x="633.5000000000001" y="144" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#0E7490">TO 29 DEC 2026</text>
+<text x="633.5000000000001" y="144" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#0E7490">TO 30 DEC 2026</text>
 <rect x="706.3" y="62" width="125.7" height="90" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
 <text x="769.1666666666669" y="104" text-anchor="middle" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5" fill="#0B0F14">27</text>
 <text x="769.1666666666669" y="128" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1.2" fill="#64748B">PUBLIC REPOS</text>
@@ -39,20 +39,20 @@
 <rect x="108.0" y="210.0" width="106.0" height="2.0" rx="2" fill="#64748B"/>
 <rect x="108.0" y="208.0" width="106.0" height="2.0" rx="2" fill="#0891B2"/>
 <text x="161.0" y="228" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">2021</text>
-<rect x="230.0" y="206.4" width="106.0" height="5.6" rx="2" fill="#64748B"/>
+<rect x="230.0" y="206.5" width="106.0" height="5.5" rx="2" fill="#64748B"/>
 <text x="283.0" y="228" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">2022</text>
-<rect x="352.0" y="195.5" width="106.0" height="16.5" rx="2" fill="#64748B"/>
-<rect x="352.0" y="193.5" width="106.0" height="2.0" rx="2" fill="#0891B2"/>
+<rect x="352.0" y="195.6" width="106.0" height="16.4" rx="2" fill="#64748B"/>
+<rect x="352.0" y="193.6" width="106.0" height="2.0" rx="2" fill="#0891B2"/>
 <text x="405.0" y="228" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">2023</text>
-<rect x="474.0" y="202.6" width="106.0" height="9.4" rx="2" fill="#64748B"/>
-<rect x="474.0" y="200.6" width="106.0" height="2.0" rx="2" fill="#0891B2"/>
+<rect x="474.0" y="202.7" width="106.0" height="9.3" rx="2" fill="#64748B"/>
+<rect x="474.0" y="200.7" width="106.0" height="2.0" rx="2" fill="#0891B2"/>
 <text x="527.0" y="228" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">2024</text>
-<rect x="596.0" y="204.6" width="106.0" height="7.4" rx="2" fill="#64748B"/>
-<rect x="596.0" y="202.6" width="106.0" height="2.0" rx="2" fill="#0891B2"/>
+<rect x="596.0" y="204.7" width="106.0" height="7.3" rx="2" fill="#64748B"/>
+<rect x="596.0" y="202.7" width="106.0" height="2.0" rx="2" fill="#0891B2"/>
 <text x="649.0" y="228" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">2025</text>
-<rect x="718.0" y="209.7" width="106.0" height="2.3" rx="2" fill="#64748B"/>
-<rect x="718.0" y="184.0" width="106.0" height="25.7" rx="2" fill="#0891B2"/>
+<rect x="718.0" y="209.6" width="106.0" height="2.4" rx="2" fill="#64748B"/>
+<rect x="718.0" y="184.0" width="106.0" height="25.6" rx="2" fill="#0891B2"/>
 <text x="771.0" y="228" text-anchor="middle" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">2026 YTD</text>
-<text x="28" y="259" text-anchor="start" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">2026 YTD figures include 172 private contributions, shown only as a total. Streak 7 days (23 DEC 2026 – 29 DEC 2026), counting any contribution, public or private.</text>
+<text x="28" y="259" text-anchor="start" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">2026 YTD figures include 177 private contributions, shown only as a total. Streak 8 days (23 DEC 2026 – 30 DEC 2026), counting any contribution, public or private.</text>
 <text x="28" y="274" text-anchor="start" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">HISTORY bars: cyan = public, muted = private.</text>
 </svg>
