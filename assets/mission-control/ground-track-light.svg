@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 355" width="860" height="355" role="img" aria-labelledby="gt-light-t gt-light-d">
 <title id="gt-light-t">Ground track of contributions</title>
-<desc id="gt-light-d">Contribution ground track from 2026-01-01 to 2026-12-31: 2119 contributions, 139 active days, peak 88 on 2026-10-24.</desc>
+<desc id="gt-light-d">Contribution ground track from 2026-01-02 to 2027-01-01: 2120 contributions, 138 active days, peak 88 on 2026-10-24.</desc>
 <style>
 .pulse{animation:pulse 2.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -10,13 +10,13 @@
 <rect x="28" y="18" width="28" height="3" rx="1.5" fill="#0891B2"/>
 <text x="28" y="42" text-anchor="start" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="600" letter-spacing="1.8" fill="#0E7490">GROUND TRACK  //  LAST 365 DAYS</text>
 <circle class="pulse" cx="818" cy="38" r="3.5" fill="#0891B2"/>
-<text x="808" y="42" text-anchor="end" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="400" letter-spacing="0.4" fill="#64748B">1 JAN 2026  →  31 DEC 2026</text>
+<text x="808" y="42" text-anchor="end" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" font-weight="400" letter-spacing="0.4" fill="#64748B">2 JAN 2026  →  1 JAN 2027</text>
 <line x1="40" y1="58.0" x2="820" y2="58.0" stroke="#E2E8F0" stroke-width="1"/>
 <line x1="40" y1="81.3" x2="820" y2="81.3" stroke="#E2E8F0" stroke-width="1"/>
 <line x1="40" y1="104.7" x2="820" y2="104.7" stroke="#E2E8F0" stroke-width="1"/>
 <line x1="40" y1="128.0" x2="820" y2="128.0" stroke="#E2E8F0" stroke-width="1"/>
 <path d="M 40.0 93.0 L 55.0 102.4 L 70.0 110.6 L 85.0 116.6 L 100.0 119.7 L 115.0 119.4 L 130.0 115.8 L 145.0 109.4 L 160.0 100.9 L 175.0 91.4 L 190.0 82.1 L 205.0 74.2 L 220.0 68.6 L 235.0 66.1 L 250.0 67.0 L 265.0 71.1 L 280.0 77.9 L 295.0 86.7 L 310.0 96.2 L 325.0 105.3 L 340.0 112.9 L 355.0 118.0 L 370.0 120.0 L 385.0 118.6 L 400.0 114.0 L 415.0 106.7 L 430.0 97.8 L 445.0 88.2 L 460.0 79.3 L 475.0 72.0 L 490.0 67.4 L 505.0 66.0 L 520.0 68.0 L 535.0 73.1 L 550.0 80.7 L 565.0 89.8 L 580.0 99.3 L 595.0 108.1 L 610.0 114.9 L 625.0 119.0 L 640.0 119.9 L 655.0 117.4 L 670.0 111.8 L 685.0 103.9 L 700.0 94.6 L 715.0 85.1 L 730.0 76.6 L 745.0 70.2 L 760.0 66.6 L 775.0 66.3 L 790.0 69.4 L 805.0 75.4 L 820.0 83.6" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
-<path d="M 40.0 93.0 L 55.0 102.4" fill="none" stroke="#0891B2" stroke-width="1.24" stroke-linecap="round" opacity="0.26"/>
+<path d="M 40.0 93.0 L 55.0 102.4" fill="none" stroke="#0891B2" stroke-width="1.22" stroke-linecap="round" opacity="0.25"/>
 <path d="M 55.0 102.4 L 70.0 110.6" fill="none" stroke="#0891B2" stroke-width="1.22" stroke-linecap="round" opacity="0.25"/>
 <path d="M 70.0 110.6 L 85.0 116.6" fill="none" stroke="#0891B2" stroke-width="1.22" stroke-linecap="round" opacity="0.25"/>
 <path d="M 100.0 119.7 L 115.0 119.4" fill="none" stroke="#0891B2" stroke-width="1.38" stroke-linecap="round" opacity="0.29"/>
@@ -59,7 +59,6 @@
 <path d="M 775.0 66.3 L 790.0 69.4" fill="none" stroke="#0891B2" stroke-width="3.05" stroke-linecap="round" opacity="0.68"/>
 <path d="M 790.0 69.4 L 805.0 75.4" fill="none" stroke="#0891B2" stroke-width="2.52" stroke-linecap="round" opacity="0.56"/>
 <path d="M 805.0 75.4 L 820.0 83.6" fill="none" stroke="#0891B2" stroke-width="2.52" stroke-linecap="round" opacity="0.56"/>
-<circle cx="40.0" cy="93.0" r="1.4" fill="#0891B2"/>
 <circle cx="55.0" cy="102.4" r="1.4" fill="#0891B2"/>
 <circle cx="70.0" cy="110.6" r="1.4" fill="#0891B2"/>
 <circle cx="115.0" cy="119.4" r="1.5" fill="#0891B2"/>
@@ -93,9 +92,9 @@
 <circle cx="775.0" cy="66.3" r="2.8" fill="#0891B2"/>
 <circle cx="790.0" cy="69.4" r="1.9" fill="#0891B2"/>
 <circle cx="805.0" cy="75.4" r="2.4" fill="#0891B2"/>
-<circle cx="820.0" cy="83.6" r="2.2" fill="#0891B2"/>
+<circle cx="820.0" cy="83.6" r="2.3" fill="#0891B2"/>
 <text x="28" y="132" text-anchor="start" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" letter-spacing="1.4" fill="#64748B">WEEKLY SIGNAL</text>
-<rect x="40.0" y="195.3" width="13.5" height="0.7" rx="1" fill="#0891B2" opacity="0.36"/>
+<rect x="40.0" y="194.0" width="13.5" height="2.0" rx="1" fill="#E2E8F0" opacity="1.00"/>
 <rect x="54.7" y="195.7" width="13.5" height="0.3" rx="1" fill="#0891B2" opacity="0.35"/>
 <rect x="69.4" y="195.7" width="13.5" height="0.3" rx="1" fill="#0891B2" opacity="0.35"/>
 <rect x="84.2" y="194.0" width="13.5" height="2.0" rx="1" fill="#E2E8F0" opacity="1.00"/>
@@ -147,7 +146,7 @@
 <rect x="761.1" y="164.7" width="13.5" height="31.3" rx="1" fill="#0891B2" opacity="0.73"/>
 <rect x="775.8" y="185.7" width="13.5" height="10.3" rx="1" fill="#0891B2" opacity="0.47"/>
 <rect x="790.6" y="173.6" width="13.5" height="22.4" rx="1" fill="#0891B2" opacity="0.62"/>
-<rect x="805.3" y="177.8" width="13.5" height="18.2" rx="1" fill="#0891B2" opacity="0.57"/>
+<rect x="805.3" y="176.7" width="13.5" height="19.3" rx="1" fill="#0891B2" opacity="0.58"/>
 <text x="40.0" y="210" text-anchor="start" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">JAN</text>
 <text x="113.58490566037736" y="210" text-anchor="start" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">FEB</text>
 <text x="172.45283018867923" y="210" text-anchor="start" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">MAR</text>
@@ -164,7 +163,6 @@
 <text x="103.0" y="261" text-anchor="end" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="9" font-weight="400" letter-spacing="0" fill="#64748B">T</text>
 <text x="103.0" y="285" text-anchor="end" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="9" font-weight="400" letter-spacing="0" fill="#64748B">T</text>
 <text x="103.0" y="309" text-anchor="end" font-family="ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="9" font-weight="400" letter-spacing="0" fill="#64748B">S</text>
-<rect x="113.0" y="276.0" width="10" height="10" rx="2" fill="#A5F3FC"><title>2026-01-01: 2</title></rect>
 <rect x="113.0" y="288.0" width="10" height="10" rx="2" fill="#F1F5F9"><title>2026-01-02: 0</title></rect>
 <rect x="113.0" y="300.0" width="10" height="10" rx="2" fill="#F1F5F9"><title>2026-01-03: 0</title></rect>
 <rect x="125.0" y="228.0" width="10" height="10" rx="2" fill="#F1F5F9"><title>2026-01-04: 0</title></rect>
@@ -528,7 +526,8 @@
 <rect x="737.0" y="240.0" width="10" height="10" rx="2" fill="#A5F3FC"><title>2026-12-28: 3</title></rect>
 <rect x="737.0" y="252.0" width="10" height="10" rx="2" fill="#A5F3FC"><title>2026-12-29: 7</title></rect>
 <rect x="737.0" y="264.0" width="10" height="10" rx="2" fill="#22D3EE"><title>2026-12-30: 15</title></rect>
-<rect x="737.0" y="276.0" width="10" height="10" rx="2" fill="#A5F3FC"><title>2026-12-31: 2</title></rect>
-<text x="28" y="328" text-anchor="start" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">2,119 contributions · 139 active days · peak 88 on 24 OCT 2026 · streak 9 days (23 DEC 2026 – 31 DEC 2026). Combined daily totals; private work is never broken out per</text>
+<rect x="737.0" y="276.0" width="10" height="10" rx="2" fill="#A5F3FC"><title>2026-12-31: 5</title></rect>
+<rect x="737.0" y="288.0" width="10" height="10" rx="2" fill="#F1F5F9"><title>2027-01-01: 0</title></rect>
+<text x="28" y="328" text-anchor="start" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">2,120 contributions · 138 active days · peak 88 on 24 OCT 2026 · streak 9 days (23 DEC 2026 – 31 DEC 2026). Combined daily totals; private work is never broken out per</text>
 <text x="28" y="343" text-anchor="start" font-family="ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="400" letter-spacing="0" fill="#64748B">day. The quiet stretch in June is real.</text>
 </svg>
